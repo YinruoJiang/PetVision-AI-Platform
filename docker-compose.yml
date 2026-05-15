@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: petvision-postgres
+    environment:
+      POSTGRES_DB: catbreed
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    container_name: petvision-redis
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    container_name: petvision-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - .:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker:
+    build: .
+    container_name: petvision-worker
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - .:/app
+    command: python -m app.worker
