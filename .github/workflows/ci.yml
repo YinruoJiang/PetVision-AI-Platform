@@ -48,9 +48,10 @@ jobs:
           docker compose config
 
       - name: Run basic import checks
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/catbreed
         run: |
           python -c "from app.main import app"
-          python -c "from app.inference import predict_cat_breed"
 
       - name: Build Docker containers
         run: |

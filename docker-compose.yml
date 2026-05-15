@@ -26,6 +26,8 @@ services:
     volumes:
       - .:/app
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/catbreed
 
   worker:
     build: .
@@ -36,3 +38,5 @@ services:
     volumes:
       - .:/app
     command: python -m app.worker
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/catbreed
