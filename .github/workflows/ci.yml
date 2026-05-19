@@ -58,5 +58,8 @@ jobs:
           docker compose build
       
       - name: Run tests
+        env:
+          PYTHONPATH: .
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/catbreed
         run: |
           pytest
