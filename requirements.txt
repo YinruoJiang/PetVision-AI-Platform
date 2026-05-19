@@ -9,3 +9,5 @@ pillow
 torch
 torchvision
 timm
+pytest
+httpx
