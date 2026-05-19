@@ -56,3 +56,7 @@ jobs:
       - name: Build Docker containers
         run: |
           docker compose build
+      
+      - name: Run tests
+        run: |
+          pytest

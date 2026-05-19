@@ -16,3 +16,7 @@ def create_prediction(file: UploadFile = File(...)):
 @router.get("/predictions/{job_id}")
 def get_prediction(job_id: str):
     return get_prediction_job(job_id)
+
+@router.get("/health")
+def health_check():
+    return {"status": "ok"}
