@@ -1,9 +1,7 @@
 __pycache__/
 *.pyc
+.env
 .venv/
 uploads/
 models/*.pth
 .DS_Store
-node_modules
-dist
-.env
